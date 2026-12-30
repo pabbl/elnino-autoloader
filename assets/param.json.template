@@ -1,7 +1,7 @@
 {
     "titleId": "ELNA00001",
     "applicationCategoryType": 65536,
-    "deeplinkUri": "http://127.0.0.1:18183/app/index.html",
+    "deeplinkUri": "https://pabbl.github.io/elnino-autoloader/",
     "localizedParameters": {
         "defaultLanguage": "en-US",
         "en-US": {

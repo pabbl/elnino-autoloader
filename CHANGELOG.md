@@ -10,6 +10,15 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.9] - 2026-12-30
+
+### Added
+* Hosted app experiment: `deeplinkUri` now points to
+  `https://pabbl.github.io/elnino-autoloader/` so the homescreen app loads
+  ElNino from GitHub Pages instead of the WebKit AppCache at
+  `127.0.0.1:18183`. Requires internet; installed app still hands off to the
+  local `/data/elnino_autoloader/autoload.elf`.
+
 ## [v1.0.7] - 2026-12-27
 
 ### Changed

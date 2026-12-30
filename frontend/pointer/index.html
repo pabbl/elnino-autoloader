@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" manifest="/cache.appcache">
 <meta charset="utf-8">
 <title>ElNino eymenhuda's Fork v[[VERSION_PLACEHOLDER]] (built [[BUILD_TIME_PLACEHOLDER]])</title>
 <body style="background:#111;color:#eee;font:24px sans-serif;margin:10%">
 <p id="status">Loading...</p>
 <script>
 (function () {
-  var version = '[[VERSION_PLACEHOLDER]]';
   var base = '/app/[[APP_DIR_PLACEHOLDER]]/';
 
   var match = /PlayStation 5\/(\d+\.\d+)/.exec(navigator.userAgent);
@@ -22,14 +21,12 @@
     return;
   }
 
-  fetch(base + '__complete__').then(function (r) { return r.text(); }).then(function (marker) {
-    if (marker.trim() !== version) throw new Error('Cache incomplete');
-    var target = base + 'index.html';
-    if (fwArg) target += '?fw=' + encodeURIComponent(fwArg);
-    location.replace(target);
-  }).catch(function () {
-    document.getElementById('status').textContent = 'Cache incomplete. Run the installer again.';
-  });
+  // Both pages are master entries of /cache.appcache. Navigate straight to the
+  // cached app so launching never depends on a live localhost:18183 server or
+  // on network requests being intercepted by AppCache while the console is online.
+  var target = base + 'index.html';
+  if (fwArg) target += '?fw=' + encodeURIComponent(fwArg);
+  location.replace(target);
 })();
 </script>
 </body>

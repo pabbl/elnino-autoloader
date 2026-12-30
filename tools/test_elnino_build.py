@@ -121,6 +121,16 @@ def check_page_staging():
         require("raw.githubusercontent.com" not in index_html
                 and "breadjs.github.io" not in index_html,
                 "index.html must not reference remote fallbacks")
+        require('manifest="/cache.appcache"' in index_html,
+                "staged app index.html must be an AppCache master entry")
+
+        pointer_html = read("frontend/pointer/index.html")
+        require('manifest="/cache.appcache"' in pointer_html,
+                "pointer index.html must be an AppCache master entry")
+        require("fetch(" not in pointer_html,
+                "pointer index.html must not fetch __complete__ before redirecting")
+        require("location.replace(target)" in pointer_html,
+                "pointer index.html must redirect directly into the cached app")
 
         with open(os.path.join(output, "src", "main.js"), encoding="utf-8") as stream:
             main_js = stream.read()

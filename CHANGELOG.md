@@ -10,6 +10,20 @@ All notable changes to this project will be documented in this file.
   helper files, which entered through the upstream BreadJS/elnino repository.
   See `THIRD_PARTY_NOTICES.md`.
 
+## [v1.0.8] - 2026-12-30
+
+### Fixed
+* AppCache master entries: added `manifest="/cache.appcache"` to the stable
+  pointer (`/app/index.html`) and the versioned ElNino app page. Both pages are
+  now served from the offline AppCache even when the console is online and the
+  local installer server on `127.0.0.1:18183` is no longer running.
+* Pointer page: navigate directly to the cached versioned app instead of
+  depending on `fetch('/app/<version>/__complete__')`, which could fail when
+  WebKit did not intercept the fetch through AppCache, leaving the homescreen
+  app stuck on `127.0.0.1` with `WV-109145-0`.
+* AppCache refresh: version bumped to 1.0.8 so WebKit replaces the old cached
+  pages on reinstall.
+
 ## [v1.0.7] - 2026-12-27
 
 ### Changed

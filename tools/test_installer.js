@@ -238,12 +238,12 @@ const runInstaller = options => setup('frontend/installer-page/index.html',
   assert.equal(absent.requests.length, 0);
   assert.match(absent.nodes.status.textContent, /does not support/);
 
-  // 10. The pointer redirects only on a complete cache to the versioned ElNino page.
+  // 10. The AppCache pointer opens the versioned ElNino page directly, without
+  // a fetch() probe that can fail when WebKit is online and the local server is gone.
   for (const incomplete of [false, true]) {
     const pointer = setup('frontend/pointer/index.html', { incomplete, fw: '14.23' });
     await flush();
-    assert.equal(pointer.target(), incomplete ? undefined : '/app/test-version/index.html');
-    if (incomplete) assert.match(pointer.nodes.status.textContent, /incomplete/);
+    assert.equal(pointer.target(), '/app/test-version/index.html');
   }
 
   for (const fw of ['14.00', '14.10', '14.20', '14.22', '14.23', '14.40', '14.42']) {

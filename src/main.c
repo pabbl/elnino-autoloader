@@ -172,8 +172,13 @@ int main(void) {
     }
 
     /* Place the bundled autoloader/payload-manager ELF on internal storage
-     * before the browser caches the page that references it. */
-    (void)write_embedded_autoload();
+     * before the hosted app can hand it off to elfldr. If this fails, abort
+     * instead of installing a shortcut whose handoff would fail later. */
+    if (write_embedded_autoload() != 0) {
+        installer_log("[WKALI] Fatal: could not write /data/elnino_autoloader/autoload.elf\n");
+        installer_notify("ElNino Installer: Error\nCould not write autoload.elf");
+        return EXIT_FAILURE;
+    }
 
     /* The homescreen app is installed/updated only AFTER the browser has
      * finished caching (via the /install route), so a shortcut is never

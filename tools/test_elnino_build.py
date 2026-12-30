@@ -125,7 +125,7 @@ def check_page_staging():
         with open(os.path.join(output, "src", "main.js"), encoding="utf-8") as stream:
             main_js = stream.read()
         for expected in (
-            "file:/data/elnino_autoloader/autoload.elf",
+            "https://raw.githubusercontent.com/pabbl/elnino-autoloader/experimento/hosted/payloads/autoload.elf",
             "'http://127.0.0.1:9021/?uri=' + encodeURIComponent(payloadUrl)",
             "params.get('noautoload')",
             "params.get('nopld')",

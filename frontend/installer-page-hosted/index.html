@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ElNino eymenhuda's Fork - Hosted Installer v[[VERSION_PLACEHOLDER]] (built [[BUILD_TIME_PLACEHOLDER]])</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { height: 100%; margin: 0; background: #000; color: #fff; font: 16px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  body { display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  main { width: min(720px, 100%); border: 1px solid #444; padding: 28px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  .meta { color: #b0b0b0; font-size: 13px; margin-bottom: 22px; }
+  #status { font-size: 18px; margin-bottom: 10px; }
+  #detail { color: #b0b0b0; font-size: 14px; }
+  #status.success { color: #7df966; }
+  #status.error { color: #ff6b6b; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ElNino <span>eymenhuda's Fork</span></h1>
+  <div class="meta">Hosted installer v[[VERSION_PLACEHOLDER]] &mdash; built [[BUILD_TIME_PLACEHOLDER]]</div>
+  <div id="status">Starting installation...</div>
+  <div id="detail">This installs the homescreen shortcut pointing to the hosted ElNino page. No offline cache is used.</div>
+</main>
+<script>
+(function () {
+  var status = document.getElementById('status');
+  var detail = document.getElementById('detail');
+  function fail(message) {
+    status.textContent = message;
+    status.className = 'error';
+  }
+  var match = /PlayStation 5\/(\d+\.\d+)/.exec(navigator.userAgent);
+  var params = location.search ? new URLSearchParams(location.search) : null;
+  var fwArg = params ? params.get('fw') : null;
+  if (!match && fwArg) match = ['PlayStation 5/' + fwArg, fwArg];
+  var fw = match ? parseFloat(match[1]) : 0;
+  if (match && (fw < 14.00 || fw > 14.42)) {
+    fail('Unsupported firmware ' + match[1] + ' (supported: 14.00-14.42)');
+    fetch('/exit').catch(function () { });
+    return;
+  }
+  status.textContent = 'Installing homescreen shortcut...';
+  fetch('/install')
+    .then(function (response) {
+      if (!response.ok) throw new Error('Install failed. Run the installer again.');
+      status.textContent = 'Installed successfully';
+      status.className = 'success';
+      detail.textContent = 'Reboot, then open ElNino eymenhuda\'s Fork from the homescreen. You can close this page.';
+    })
+    .catch(function (error) {
+      fail(error && error.message ? error.message : 'Install failed');
+    });
+})();
+</script>
+</body>
+</html>

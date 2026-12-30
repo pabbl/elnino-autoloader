@@ -217,7 +217,7 @@ async function main() {
     // The installer writes the bundled unified autoloader (with Payload
     // Manager v0.6.6 embedded) to internal storage, so handoff is fully offline.
     // elfldr's ?uri= endpoint accepts file:/ paths.
-    const defaultUrl = 'file:/data/elnino_autoloader/autoload.elf';
+    const defaultUrl = 'https://raw.githubusercontent.com/pabbl/elnino-autoloader/experimento/hosted/payloads/autoload.elf';
     const payloadUrl = params.get('autoload') || defaultUrl;
     const dest = 'http://127.0.0.1:9021/?uri=' + encodeURIComponent(payloadUrl);
     logger.info('');

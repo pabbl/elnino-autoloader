@@ -78,7 +78,7 @@ page:
 registry: version page $(INSTALLER_LOGO)
 	rm -rf $(STAGE)
 	@mkdir -p $(STAGE)/app/$(BUILD_VERSION)
-	cp frontend/installer-page/index.html $(STAGE)/
+	cp frontend/installer-page-hosted/index.html $(STAGE)/
 	cp $(INSTALLER_LOGO) $(STAGE)/logo.png
 	cp frontend/pointer/index.html $(STAGE)/app/index.html
 	cp -R build/autoloader/. $(STAGE)/app/$(BUILD_VERSION)/
